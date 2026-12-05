@@ -222,12 +222,12 @@ class AudioVideoTransCoder:
                     if re.search(r'5.1\(side\)', stream) is not None:
                         audio_list.extend([
                             f'-filter:a:{audio_stream_number}',
-                            'aformat=channel_layouts=5.1'
+                            'channelmap=FL-FL|FR-FR|FC-FC|LFE-LFE|SL-BL|SR-BR:5.1'
                         ])
                     elif re.search(r'5.0\(side\)', stream) is not None:
                         audio_list.extend([
                             f'-filter:a:{audio_stream_number}',
-                            'aformat=channel_layouts=5.0',
+                            'channelmap=FL-FL|FR-FR|FC-FC|SL-BL|SR-BR:5.0',
                             '-mapping_family',
                             '1'
                         ])
